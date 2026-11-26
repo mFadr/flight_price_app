@@ -1,0 +1,21 @@
+origin;column;n;mean;median;std;true_gini;standard_gini;interpretation
+BER;price;19172;81.2099;67.03;74.6344;0.339858;0.339841;Moderate inequality
+BER;est. co2 (kg);17850;15083.3046;15141.6667;3791.0428;0.140617;0.140609;Very low inequality
+BER;avg co2 (kg/hr);17850;7451.6741;7647.0;670.2983;0.048269;0.048266;Very low inequality
+BER;emissions_per_seat (avg);17850;41.1566;42.3016;6.0874;0.079602;0.079597;Very low inequality
+BUD;price;19852;88.3623;53.24;86.7012;0.422299;0.422277;High inequality
+BUD;est. co2 (kg);19174;17832.9145;17988.75;2738.8859;0.084823;0.084819;Very low inequality
+BUD;avg co2 (kg/hr);19174;7571.4128;7521.0;390.1491;0.022476;0.022475;Very low inequality
+BUD;emissions_per_seat (avg);19174;34.9339;31.4686;5.553;0.072518;0.072514;Very low inequality
+PRG;price;17829;71.3424;55.76;63.1047;0.367105;0.367084;Moderate inequality
+PRG;est. co2 (kg);16475;15277.6125;14415.25;3272.396;0.1194;0.119392;Very low inequality
+PRG;avg co2 (kg/hr);16475;7456.2836;7521.0;609.0456;0.043787;0.043785;Very low inequality
+PRG;emissions_per_seat (avg);16475;38.5599;35.3387;7.1311;0.100083;0.100076;Very low inequality
+VIE;price;16896;86.2767;61.0;65.6014;0.394779;0.394756;Moderate inequality
+VIE;est. co2 (kg);14188;16445.1875;15323.75;2243.9365;0.075649;0.075643;Very low inequality
+VIE;avg co2 (kg/hr);14188;7672.2706;7584.0;455.2022;0.027657;0.027655;Very low inequality
+VIE;emissions_per_seat (avg);14188;38.6124;42.3016;6.5563;0.089674;0.089668;Very low inequality
+WAW;price;18811;82.7448;73.74;54.7347;0.320833;0.320816;Moderate inequality
+WAW;est. co2 (kg);16343;19472.3476;18802.5;3371.32;0.097355;0.097349;Very low inequality
+WAW;avg co2 (kg/hr);16343;7443.1551;7521.0;527.5288;0.030135;0.030133;Very low inequality
+WAW;emissions_per_seat (avg);16343;37.1601;31.4686;11.6158;0.125976;0.125968;Very low inequality

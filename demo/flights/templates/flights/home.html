@@ -1,0 +1,84 @@
+{% load static %}<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Analytics Platform</title>
+  <link rel="stylesheet" href="{% static 'flights/dashboard.css' %}">
+</head>
+<body>
+<div class="layout">
+
+  <!-- Levý panel: Traffic Analytics -->
+  <aside class="side-panel">
+    <div class="panel-title">◈ TRAFFIC ANALYTICS</div>
+    <div class="stat"><span>TOTAL VISITS</span><b style="color:#66fcf1">{{ traffic.total }}</b></div>
+    <div class="stat"><span>TODAY</span><b style="color:#39ff14">{{ traffic.today }}</b></div>
+    <div class="stat"><span>LAST 7 DAYS</span><b style="color:#f5c518">{{ traffic.last_7_days }}</b></div>
+    <div class="panel-subtitle">VISITS BY PAGE</div>
+    <ul class="visit-list">
+      {% for row in traffic.by_page %}
+        <li><span>{{ row.title }}</span><b>{{ row.count }}</b></li>
+      {% empty %}
+        <li><span>No visits yet</span></li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <!-- Střed: hlavní dashboard -->
+  <main class="center">
+    <h1>✈ FLIGHT ANALYTICS PLATFORM</h1>
+    <div class="subtitle">CENTRAL OPERATIONS // SELECT MODULE</div>
+
+    <div class="kpi-row">
+      {% for label, value, unit, accent in kpi_cards %}
+        <div class="kpi-card" style="--accent: {{ accent }}">
+          <div class="kpi-label">{{ label }}</div>
+          <div><span class="kpi-value">{{ value }}</span> <span class="kpi-unit">{{ unit }}</span></div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <section class="status">
+      <div class="panel-title">◈ SYSTEM STATUS // DATA TRACKING</div>
+      <div class="status-line">
+        {% if kpi.total_records %}
+          <span style="color:#66fcf1">▶ DATASETS LOADED</span>
+          <span style="color:#39ff14">{{ kpi.origins }}/5 origins</span> ·
+          <span>{{ kpi.total_records }} total records</span> ·
+          <span>{{ kpi.total_routes }} routes tracked</span> ·
+          <span>{{ kpi.canceled }} canceled</span> ·
+          <span style="color:#f5c518">avg price ${{ kpi.avg_price }}</span>
+        {% else %}
+          <span style="color:#ff007f">▶ NO DATA LOADED</span>
+          <span>— run <code>python manage.py setup_data</code></span>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="module-grid">
+      {% for m in modules %}
+        <a class="module-card" href="{% url 'flights:module' m.slug %}" style="--accent: {{ m.accent }}">
+          <div class="module-icon">{{ m.icon }}</div>
+          <div class="module-title">{{ m.title }}</div>
+          <div class="module-subtitle">{{ m.subtitle }}</div>
+        </a>
+      {% endfor %}
+    </div>
+  </main>
+
+  <!-- Pravý panel: manuál -->
+  <aside class="side-panel">
+    <div class="panel-title">◈ MANUAL FOR APPS FUNCTIONS</div>
+    <p class="panel-text">
+      Detailní popis filtrů, kroků a interpretace výsledků všech vizualizačních modulů.
+    </p>
+    <a class="panel-button" href="{% url 'flights:module' 'info' %}">OPEN MANUAL →</a>
+    <div class="panel-subtitle">ADMINISTRATION</div>
+    <p class="panel-text">Data, emisní faktory a výsledky Gini analýzy lze spravovat v Django adminu.</p>
+    <a class="panel-button secondary" href="{% url 'admin:index' %}">DJANGO ADMIN →</a>
+  </aside>
+
+</div>
+</body>
+</html>
