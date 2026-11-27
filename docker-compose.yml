@@ -1,0 +1,53 @@
+version: "3.9"
+
+x-common: &common
+  build: .
+  env_file: .env
+  environment:
+    APP_ENV: cloud
+    PYTHONUNBUFFERED: "1"
+  restart: "no"
+  # ← REMOVE the volumes section entirely for cloud deployment
+  # volumes:
+  #   - ${LOCAL_DATA_PATH:-./data}:/data
+
+services:
+  main-page:
+    <<: *common
+    container_name: main_page
+    command: gunicorn --bind 0.0.0.0:8080 --workers 2 "mainPage:server"
+    ports:
+      - "8050:8050"
+    profiles: ["dashboards"]
+
+  viz-january:
+    <<: *common
+    container_name: viz_january
+    command: gunicorn --bind 0.0.0.0:8051 --workers 2 "vizualizationJanuary:server"
+    ports:
+      - "8051:8051"
+    profiles: ["dashboards"]
+
+  viz-offers:
+    <<: *common
+    container_name: viz_offers
+    command: gunicorn --bind 0.0.0.0:8052 --workers 2 "vizualizationFlightOffers:server"
+    ports:
+      - "8052:8052"
+    profiles: ["dashboards"]
+
+  viz-emission:
+    <<: *common
+    container_name: viz_emission
+    command: gunicorn --bind 0.0.0.0:8053 --workers 2 "vizualizationEmision:server"
+    ports:
+      - "8053:8053"
+    profiles: ["dashboards"]
+
+  viz-sankey:
+    <<: *common
+    container_name: viz_sankey
+    command: gunicorn --bind 0.0.0.0:8054 --workers 2 "vizualizationSankey:server"
+    ports:
+      - "8054:8054"
+    profiles: ["dashboards"]
