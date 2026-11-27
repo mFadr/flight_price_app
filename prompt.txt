@@ -1,7 +1,0 @@
-Navrhni mi aplikaci, která bude postavena na python projektu s použitím Django
-Bude postave na základě těchno prvků: !database_to_include a !modules_to_add (nejsou to nativní PyCharm projekty - slouží k lokaci file pro stavbu aplikace) 
-podrobněji zadání:
-1. Dnajgo založ na základě složky demo v hlavní složce
-2. připrav Djago prostředí do kterého budeš implementovat jednotlivé files, podrobnosti ke struktuře  skriptů jsou v  !database_to_include - readme.md
-3. Připrav projekt pro spuštení v local host (přistup pro adminu si nakonfiguruju sám)
-Pokud bude v zadání něco nejasného, připrav mi otázky na dopnění podrobností. Jako výstup chci mít funkční aplikaci. 
