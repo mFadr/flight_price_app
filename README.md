@@ -419,3 +419,5 @@ services:
       - "8057:8057"
     profiles: ["dashboards"]
 ```
+#   f l i g h t _ p r i c e _ a p p  
+ 
